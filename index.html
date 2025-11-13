@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<title>公式句式生成器</title>
+<style>
+    body {
+        font-family: "SF Pro SC", "Noto Sans SC", sans-serif;
+        background: #fafafa;
+        padding: 40px;
+        text-align: center;
+    }
+    .container {
+        max-width: 480px;
+        margin: auto;
+        background: #fff;
+        padding: 24px;
+        border-radius: 14px;
+        box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+    }
+    input {
+        width: 80%;
+        padding: 10px;
+        font-size: 16px;
+        border: 2px solid #ddd;
+        border-radius: 6px;
+        letter-spacing: 2px;
+        text-align: center;
+    }
+    .output {
+        margin-top: 20px;
+        font-size: 22px;
+        font-weight: bold;
+        color: #333;
+        min-height: 30px;
+        word-break: break-all;
+    }
+    .error {
+        color: #d9534f;
+        margin-top: 8px;
+        font-size: 16px;
+    }
+    img {
+        max-width: 100%;
+        margin: 20px 0;
+        border-radius: 10px;
+    }
+</style>
+</head>
+
+<body>
+<div class="container">
+    <h2>公式句式生成器</h2>
+
+    <input id="formulaInput" placeholder="输入如：公式" maxlength="2" />
+
+    <div>
+        <img src="oner.png" alt="image">
+    </div>
+
+    <div class="output" id="resultText"></div>
+    <div class="error" id="errorText"></div>
+</div>
+
+<script>
+document.getElementById("formulaInput").addEventListener("input", function () {
+    const val = this.value.trim();
+    const result = document.getElementById("resultText");
+    const error = document.getElementById("errorText");
+
+    // 清空
+    if (val === "") {
+        result.innerHTML = "";
+        error.innerHTML = "";
+        return;
+    }
+
+    // ======== 彩蛋：大飞 ========
+    if (val === "大飞") {
+        result.innerHTML = "一等兵！参上！";
+        error.innerHTML = "";
+        return;
+    }
+
+    // 必须是两个字符
+    if (val.length !== 2) {
+        result.innerHTML = "";
+        error.innerHTML = "未能接入恕瑞玛网络（需要两个字符）";
+        return;
+    }
+
+    const A = val[0];
+    const B = val[1];
+
+    // 输出无空格句式
+    result.innerHTML = `真是${A}${A}又${B}${B}啊！`;
+    error.innerHTML = "";
+});
+</script>
+
+</body>
+</html>
