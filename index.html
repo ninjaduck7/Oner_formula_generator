@@ -45,6 +45,32 @@
         margin: 20px 0;
         border-radius: 10px;
     }
+
+    /* —— 新增底部按钮 —— */
+    .footer-buttons {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 25px;
+    }
+    .btn-copy, .btn-dev {
+        padding: 8px 14px;
+        font-size: 14px;
+        border-radius: 6px;
+        text-decoration: none;
+        cursor: pointer;
+    }
+    .btn-copy {
+        background: #4CAF50;
+        color: white;
+        border: none;
+    }
+    .btn-copy:active {
+        opacity: 0.85;
+    }
+    .btn-dev {
+        background: #e0e0e0;
+        color: #333;
+    }
 </style>
 </head>
 
@@ -60,29 +86,40 @@
 
     <div class="output" id="resultText"></div>
     <div class="error" id="errorText"></div>
+
+    <!-- 底部按钮 -->
+    <div class="footer-buttons">
+        <button class="btn-copy" id="copyBtn">复制</button>
+
+        <a class="btn-dev"
+           href="https://github.com/ninjaduck7/Oner_formula_generator"
+           target="_blank">
+           开发者 Felix (ninjaduck7)
+        </a>
+    </div>
 </div>
 
 <script>
+// 输入逻辑 ======================================================
 document.getElementById("formulaInput").addEventListener("input", function () {
     const val = this.value.trim();
     const result = document.getElementById("resultText");
     const error = document.getElementById("errorText");
 
-    // 清空
     if (val === "") {
         result.innerHTML = "";
         error.innerHTML = "";
         return;
     }
 
-    // ======== 彩蛋：大飞 ========
+    // 彩蛋
     if (val === "大飞") {
         result.innerHTML = "一等兵！参上！";
         error.innerHTML = "";
         return;
     }
 
-    // 必须是两个字符
+    // 必须两个字符
     if (val.length !== 2) {
         result.innerHTML = "";
         error.innerHTML = "未能接入恕瑞玛网络（需要两个字符）";
@@ -92,9 +129,24 @@ document.getElementById("formulaInput").addEventListener("input", function () {
     const A = val[0];
     const B = val[1];
 
-    // 输出无空格句式
     result.innerHTML = `真是${A}${A}又${B}${B}啊！`;
     error.innerHTML = "";
+});
+
+// 复制按钮逻辑 ==================================================
+document.getElementById("copyBtn").addEventListener("click", function () {
+    const text = document.getElementById("resultText").innerText;
+
+    if (!text) return;
+
+    navigator.clipboard.writeText(text);
+
+    const btn = document.getElementById("copyBtn");
+    btn.textContent = "已取餐";
+
+    setTimeout(() => {
+        btn.textContent = "复制";
+    }, 1500);
 });
 </script>
 
